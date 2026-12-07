@@ -102,6 +102,9 @@ SECURE_SSL_REDIRECT = (
     os.environ.get("DJANGO_SECURE_SSL_REDIRECT", "False").strip().lower()
     in {"1", "true", "yes"}
 )
+# The app port is bound to localhost in production Compose and sits behind a
+# trusted TLS reverse proxy, which must overwrite X-Forwarded-Proto.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_HSTS_SECONDS = 31536000 if not DEBUG else 0
 SECURE_HSTS_INCLUDE_SUBDOMAINS = not DEBUG
 SECURE_HSTS_PRELOAD = not DEBUG
