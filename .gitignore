@@ -1,31 +1,32 @@
-cd ~/Documents/django-docker-project
-cat > .gitignore << 'EOF'
-# Environment files — never commit these
-.env.dev
-.env.prod
+# Environment files and secrets
 .env
+.env.*
+!.env.example
 
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
 *.pyo
 *.pyd
+*.egg-info/
 venv/
 .venv/
-*.egg-info/
 
-# Docker
-.docker/
+# Coverage and test output
+.coverage
+htmlcov/
+.pytest_cache/
 
-# OS
+# Build and runtime output
+staticfiles/
+*.log
+
+# Editors and operating systems
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
 
-# IDE
-.vscode/
-.idea/
-
-# Logs
-*.log
-EOF
+# Certificates and private keys
 *.pem
+*.key
